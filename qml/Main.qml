@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Qt.labs.settings
 
 ApplicationWindow {
     id: window
@@ -13,13 +14,23 @@ ApplicationWindow {
     title: "Dnevvnick"
     color: "#F3F3F0"
 
-    property color ink: "#171717"
-    property color muted: "#858585"
-    property color orange: "#F07832"
+    Settings {
+        id: appSettings
+        category: "firstLaunch"
+        property bool onboardingComplete: false
+        property string theme: "light"
+        property string accent: "orange"
+    }
+
+    property bool onboardingComplete: appSettings.onboardingComplete
+    property color ink: appSettings.theme === "dark" ? "#F5F5F2" : "#171717"
+    property color muted: appSettings.theme === "dark" ? "#A3A39E" : "#858585"
+    property color orange: appSettings.accent === "orange" ? "#F07832" : "#242424"
 
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
+        color: appSettings.theme === "dark" ? "#171717" : "#F3F3F0"
+        gradient: appSettings.theme === "dark" ? null : Gradient {
             GradientStop { position: 0.0; color: "#FAFAF8" }
             GradientStop { position: 0.62; color: "#F1F1EE" }
             GradientStop { position: 1.0; color: "#EAEAE6" }
@@ -32,6 +43,7 @@ ApplicationWindow {
         anchors.bottomMargin: 96
         clip: true
         contentWidth: availableWidth
+        visible: window.onboardingComplete
 
         ColumnLayout {
             width: page.availableWidth
@@ -48,12 +60,12 @@ ApplicationWindow {
                     Layout.preferredWidth: 42
                     Layout.preferredHeight: 42
                     radius: 14
-                    color: "#171717"
+                    color: appSettings.theme === "dark" ? "#F5F5F2" : "#171717"
 
                     Text {
                         anchors.centerIn: parent
                         text: "DN"
-                        color: "#FFFFFF"
+                        color: appSettings.theme === "dark" ? "#171717" : "#FFFFFF"
                         font.pixelSize: 14
                         font.weight: Font.Black
                         font.letterSpacing: -0.5
@@ -72,7 +84,7 @@ ApplicationWindow {
                     }
 
                     Text {
-                        text: "ТВОЙ УЧЕБНЫЙ ПРОСТРАНСТВО"
+                        text: "ТВОЁ УЧЕБНОЕ ПРОСТРАНСТВО"
                         color: window.muted
                         font.pixelSize: 8
                         font.letterSpacing: 1.1
@@ -83,8 +95,8 @@ ApplicationWindow {
                     Layout.preferredWidth: 40
                     Layout.preferredHeight: 40
                     radius: 20
-                    color: "#E6E6E2"
-                    border.color: "#FFFFFF"
+                    color: appSettings.theme === "dark" ? "#303030" : "#E6E6E2"
+                    border.color: appSettings.theme === "dark" ? "#444444" : "#FFFFFF"
 
                     Text {
                         anchors.centerIn: parent
@@ -137,64 +149,20 @@ ApplicationWindow {
 
                     RowLayout {
                         Layout.fillWidth: true
-
-                        Text {
-                            text: "СЕЙЧАС"
-                            color: window.orange
-                            font.pixelSize: 10
-                            font.weight: Font.Bold
-                            font.letterSpacing: 1.5
-                        }
-
+                        Text { text: "СЕЙЧАС"; color: window.orange; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.5 }
                         Item { Layout.fillWidth: true }
-
-                        Rectangle {
-                            width: 7
-                            height: 7
-                            radius: 4
-                            color: window.orange
-                        }
-
-                        Text {
-                            text: "ДЕМО-РАСПИСАНИЕ"
-                            color: window.muted
-                            font.pixelSize: 8
-                            font.letterSpacing: 0.7
-                        }
+                        Rectangle { width: 7; height: 7; radius: 4; color: window.orange }
+                        Text { text: "ДЕМО-РАСПИСАНИЕ"; color: window.muted; font.pixelSize: 8; font.letterSpacing: 0.7 }
                     }
 
-                    Text {
-                        text: "Математика"
-                        color: window.ink
-                        font.pixelSize: 25
-                        font.weight: Font.Bold
-                    }
-
-                    Text {
-                        text: "Кабинет 12  ·  08:30–09:15"
-                        color: window.muted
-                        font.pixelSize: 12
-                    }
-
+                    Text { text: "Математика"; color: window.ink; font.pixelSize: 25; font.weight: Font.Bold }
+                    Text { text: "Кабинет 12  ·  08:30–09:15"; color: window.muted; font.pixelSize: 12 }
                     Item { Layout.fillHeight: true }
-
                     RowLayout {
                         Layout.fillWidth: true
-
-                        Text {
-                            text: "Следующий урок"
-                            color: window.muted
-                            font.pixelSize: 11
-                        }
-
+                        Text { text: "Следующий урок"; color: window.muted; font.pixelSize: 11 }
                         Item { Layout.fillWidth: true }
-
-                        Text {
-                            text: "Информатика  →"
-                            color: window.ink
-                            font.pixelSize: 11
-                            font.weight: Font.DemiBold
-                        }
+                        Text { text: "Информатика  →"; color: window.ink; font.pixelSize: 11; font.weight: Font.DemiBold }
                     }
                 }
             }
@@ -208,62 +176,24 @@ ApplicationWindow {
                 GlassCard {
                     Layout.fillWidth: true
                     implicitHeight: 112
-
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 5
-
-                        Text {
-                            text: "УРОКОВ"
-                            color: window.muted
-                            font.pixelSize: 9
-                            font.weight: Font.Bold
-                            font.letterSpacing: 1.1
-                        }
-
-                        Text {
-                            text: "05"
-                            color: window.ink
-                            font.pixelSize: 30
-                            font.weight: Font.Bold
-                        }
-
-                        Text {
-                            text: "сегодня"
-                            color: window.muted
-                            font.pixelSize: 10
-                        }
+                        Text { text: "УРОКОВ"; color: window.muted; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                        Text { text: "05"; color: window.ink; font.pixelSize: 30; font.weight: Font.Bold }
+                        Text { text: "сегодня"; color: window.muted; font.pixelSize: 10 }
                     }
                 }
 
                 GlassCard {
                     Layout.fillWidth: true
                     implicitHeight: 112
-
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 5
-
-                        Text {
-                            text: "ДОМАШКА"
-                            color: window.muted
-                            font.pixelSize: 9
-                            font.weight: Font.Bold
-                            font.letterSpacing: 1.1
-                        }
-
-                        Text {
-                            text: "03"
-                            color: window.orange
-                            font.pixelSize: 30
-                            font.weight: Font.Bold
-                        }
-
-                        Text {
-                            text: "задания"
-                            color: window.muted
-                            font.pixelSize: 10
-                        }
+                        Text { text: "ДОМАШКА"; color: window.muted; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                        Text { text: "03"; color: window.orange; font.pixelSize: 30; font.weight: Font.Bold }
+                        Text { text: "задания"; color: window.muted; font.pixelSize: 10 }
                     }
                 }
             }
@@ -276,20 +206,8 @@ ApplicationWindow {
 
                 RowLayout {
                     Layout.fillWidth: true
-
-                    Text {
-                        text: "Расписание"
-                        color: window.ink
-                        font.pixelSize: 21
-                        font.weight: Font.Bold
-                        Layout.fillWidth: true
-                    }
-
-                    Text {
-                        text: "Весь день  ↗"
-                        color: window.muted
-                        font.pixelSize: 11
-                    }
+                    Text { text: "Расписание"; color: window.ink; font.pixelSize: 21; font.weight: Font.Bold; Layout.fillWidth: true }
+                    Text { text: "Весь день  ↗"; color: window.muted; font.pixelSize: 11 }
                 }
 
                 Repeater {
@@ -305,49 +223,18 @@ ApplicationWindow {
                         required property var modelData
                         Layout.fillWidth: true
                         implicitHeight: 76
-
                         RowLayout {
                             anchors.fill: parent
                             spacing: 12
-
-                            Text {
-                                text: modelData.time
-                                color: modelData.active ? window.orange : window.muted
-                                font.pixelSize: 12
-                                font.weight: Font.Bold
-                                Layout.preferredWidth: 43
-                            }
-
-                            Rectangle {
-                                Layout.preferredWidth: 3
-                                Layout.preferredHeight: 35
-                                radius: 2
-                                color: modelData.active ? window.orange : "#D7D7D2"
-                            }
-
+                            Text { text: modelData.time; color: modelData.active ? window.orange : window.muted; font.pixelSize: 12; font.weight: Font.Bold; Layout.preferredWidth: 43 }
+                            Rectangle { Layout.preferredWidth: 3; Layout.preferredHeight: 35; radius: 2; color: modelData.active ? window.orange : "#D7D7D2" }
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 3
-
-                                Text {
-                                    text: modelData.subject
-                                    color: window.ink
-                                    font.pixelSize: 13
-                                    font.weight: Font.DemiBold
-                                }
-
-                                Text {
-                                    text: modelData.room
-                                    color: window.muted
-                                    font.pixelSize: 10
-                                }
+                                Text { text: modelData.subject; color: window.ink; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                Text { text: modelData.room; color: window.muted; font.pixelSize: 10 }
                             }
-
-                            Text {
-                                text: "↗"
-                                color: "#A0A09A"
-                                font.pixelSize: 17
-                            }
+                            Text { text: "↗"; color: "#A0A09A"; font.pixelSize: 17 }
                         }
                     }
                 }
@@ -359,21 +246,13 @@ ApplicationWindow {
                 Layout.rightMargin: 22
                 Layout.bottomMargin: 20
                 implicitHeight: 68
-
                 RowLayout {
                     anchors.fill: parent
                     spacing: 11
-
-                    Text {
-                        text: "i"
-                        color: window.orange
-                        font.pixelSize: 20
-                        font.weight: Font.Bold
-                    }
-
+                    Text { text: "i"; color: window.orange; font.pixelSize: 20; font.weight: Font.Bold }
                     Text {
                         text: "Пока здесь демонстрационные данные. Подключение к официальному API будет добавлено после получения доступа."
-                        color: "#555550"
+                        color: window.muted
                         font.pixelSize: 10
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -389,8 +268,24 @@ ApplicationWindow {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 12
         width: Math.min(parent.width - 32, 380)
+        visible: window.onboardingComplete
         onSelected: function(index) {
             // Navigation destinations will be connected as the other screens are added.
+        }
+    }
+
+    IntroScreen {
+        id: intro
+        anchors.fill: parent
+        visible: !window.onboardingComplete
+        selectedTheme: appSettings.theme
+        selectedAccent: appSettings.accent
+
+        onCompleted: function(theme, accent) {
+            appSettings.theme = theme
+            appSettings.accent = accent
+            appSettings.onboardingComplete = true
+            window.onboardingComplete = true
         }
     }
 }
