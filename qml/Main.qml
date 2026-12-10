@@ -29,11 +29,19 @@ ApplicationWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: appSettings.theme === "dark" ? "#171717" : "#F3F3F0"
-        gradient: appSettings.theme === "dark" ? null : Gradient {
-            GradientStop { position: 0.0; color: "#FAFAF8" }
-            GradientStop { position: 0.62; color: "#F1F1EE" }
-            GradientStop { position: 1.0; color: "#EAEAE6" }
+        gradient: Gradient {
+            GradientStop {
+                position: 0.0
+                color: appSettings.theme === "dark" ? "#171717" : "#FAFAF8"
+            }
+            GradientStop {
+                position: 0.62
+                color: appSettings.theme === "dark" ? "#171717" : "#F1F1EE"
+            }
+            GradientStop {
+                position: 1.0
+                color: appSettings.theme === "dark" ? "#171717" : "#EAEAE6"
+            }
         }
     }
 
