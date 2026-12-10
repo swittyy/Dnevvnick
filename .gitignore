@@ -1,0 +1,32 @@
+# CMake
+/build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+compile_commands.json
+
+# Qt
+/.qtcreator/
+/.qt/
+*.qmlc
+*.jsc
+.qmlcache/
+
+# Android / Gradle
+/.gradle/
+/local.properties
+/captures/
+/.externalNativeBuild/
+/.cxx/
+
+# IDE
+/.idea/
+/.vscode/
+*.user
+*.user.*
+
+# OS
+.DS_Store
+Thumbs.db
