@@ -1,4 +1,4 @@
-# Dnevnik++
+# Dnevvnick
 
 An independent, lightweight C++ client for Dnevnik.ru.
 
