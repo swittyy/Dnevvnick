@@ -6,12 +6,12 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
-    QCoreApplication::setApplicationName("Dnevnik++");
+    QCoreApplication::setApplicationName("Dnevvnick");
     QCoreApplication::setApplicationVersion("0.1.0");
     QCoreApplication::setOrganizationName("Dnevvnick");
 
     QQmlApplicationEngine engine;
-    engine.loadFromModule("DnevnikPlus", "Main");
+    engine.loadFromModule("Dnevvnick", "Main");
 
     if (engine.rootObjects().isEmpty())
         return -1;
