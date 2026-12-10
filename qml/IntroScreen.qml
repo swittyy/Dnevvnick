@@ -55,7 +55,7 @@ Item {
             color: index % 4 === 0 ? root.accentColor : (root.selectedTheme === "dark" ? "#EEEEEE" : "#242424")
             x: root.width / 2 - width / 2 + (root.burst ? Math.cos(angle * Math.PI / 180) * distance : 0)
             y: root.height * 0.49 - height / 2 + (root.burst ? Math.sin(angle * Math.PI / 180) * distance : 0)
-            opacity: root.burst ? 0.9 : 0
+            opacity: root.burst && root.stage === 0 ? 0.9 : 0
             scale: root.burst ? 1 : 0.2
             Behavior on x { NumberAnimation { duration: 520; easing.type: Easing.OutCubic } }
             Behavior on y { NumberAnimation { duration: 520; easing.type: Easing.OutCubic } }
