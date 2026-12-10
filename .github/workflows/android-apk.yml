@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/android-foundation
+      - feat/nothing-liquid-glass-ui
   workflow_dispatch:
 
 permissions:
