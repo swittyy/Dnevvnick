@@ -4,6 +4,7 @@ Item {
     id: root
 
     default property alias contentData: content.data
+    property bool darkMode: false
 
     implicitHeight: 140
     implicitWidth: 160
@@ -18,9 +19,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 25
-        color: "#DFFFFFFF"
+        color: root.darkMode ? "#D92A2A2A" : "#DFFFFFFF"
         border.width: 1
-        border.color: "#BFFFFFFF"
+        border.color: root.darkMode ? "#555555" : "#BFFFFFFF"
         clip: true
 
         Rectangle {
@@ -40,7 +41,7 @@ Item {
             radius: parent.radius
             color: "transparent"
             border.width: 1
-            border.color: "#55FFFFFF"
+            border.color: root.darkMode ? "#303030" : "#55FFFFFF"
         }
     }
 
