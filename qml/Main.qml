@@ -142,6 +142,7 @@ ApplicationWindow {
                 Layout.leftMargin: 22
                 Layout.rightMargin: 22
                 implicitHeight: 174
+                darkMode: appSettings.theme === "dark"
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -176,6 +177,7 @@ ApplicationWindow {
                 GlassCard {
                     Layout.fillWidth: true
                     implicitHeight: 112
+                    darkMode: appSettings.theme === "dark"
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 5
@@ -188,6 +190,7 @@ ApplicationWindow {
                 GlassCard {
                     Layout.fillWidth: true
                     implicitHeight: 112
+                    darkMode: appSettings.theme === "dark"
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 5
@@ -223,6 +226,7 @@ ApplicationWindow {
                         required property var modelData
                         Layout.fillWidth: true
                         implicitHeight: 76
+                        darkMode: appSettings.theme === "dark"
                         RowLayout {
                             anchors.fill: parent
                             spacing: 12
@@ -246,6 +250,7 @@ ApplicationWindow {
                 Layout.rightMargin: 22
                 Layout.bottomMargin: 20
                 implicitHeight: 68
+                darkMode: appSettings.theme === "dark"
                 RowLayout {
                     anchors.fill: parent
                     spacing: 11
@@ -264,6 +269,7 @@ ApplicationWindow {
 
     BottomNav {
         id: navigation
+        darkMode: appSettings.theme === "dark"
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 12
