@@ -10,7 +10,7 @@ ApplicationWindow {
     minimumWidth: 340
     minimumHeight: 600
     visible: true
-    title: "Dnevnik++"
+    title: "Dnevvnick"
     color: "#F5F6FA"
 
     property color ink: "#20243A"
@@ -36,7 +36,7 @@ ApplicationWindow {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "D+"
+                    text: "DN"
                     color: window.accent
                     font.pixelSize: 15
                     font.weight: Font.Bold
@@ -44,7 +44,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: "Dnevnik++"
+                text: "Dnevvnick"
                 color: window.ink
                 font.pixelSize: 19
                 font.weight: Font.DemiBold
