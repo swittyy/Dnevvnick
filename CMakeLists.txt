@@ -17,6 +17,7 @@ qt_add_qml_module(Dnevvnick
         qml/Main.qml
         qml/GlassCard.qml
         qml/BottomNav.qml
+        qml/IntroScreen.qml
 )
 
 target_link_libraries(Dnevvnick PRIVATE Qt6::Quick)
