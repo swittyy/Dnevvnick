@@ -11,7 +11,7 @@ qt_add_executable(Dnevvnick
 )
 
 qt_add_qml_module(Dnevvnick
-    URI DnevnikPlus
+    URI Dnevvnick
     VERSION 1.0
     QML_FILES
         qml/Main.qml
